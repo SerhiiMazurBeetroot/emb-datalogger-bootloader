@@ -1,0 +1,39 @@
+# STM32CubeIDE / Eclipse build output
+Debug/
+Release/
+build/
+.metadata/
+*.launch.bak
+RemoteSystemsTempFiles/
+
+# Build artifacts (release binaries go into GitHub Releases, not git)
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Test output
+tests/build/
+
+# Editors and OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# CubeIDE per-user files
+*.launch
+.osx.project
+/.project
