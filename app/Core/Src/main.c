@@ -72,6 +72,22 @@ int __io_putchar(int ch)
     return ch;
 }
 
+/* Probe every valid 7-bit address and print the ones that ACK. */
+static void i2c_scan(void) {
+	uint32_t found = 0;
+
+    printf("I2C scan:\r\n");
+    /* 0x00-0x07 and 0x78-0x7F are reserved by the I2C specification */
+    for(uint8_t addr = 0x08; addr <= 0x77; addr++) {
+        /* HAL wants the address already shifted: bit 0 is the R/W bit */
+    	if (HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(addr << 1), 1, 5) == HAL_OK) {
+			printf("  found 0x%02X\r\n", addr);
+			found++;
+		}
+    }
+    printf("%lu device(s)\r\n", found);
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -108,6 +124,7 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   printf("emb-datalogger v0.0.1\r\n");
+  i2c_scan();
 
   /* USER CODE END 2 */
 
