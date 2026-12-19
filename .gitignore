@@ -37,3 +37,6 @@ tests/build/
 *.launch
 .osx.project
 /.project
+
+# Unprocessed photos (processed copies go to docs/images)
+raw-photos/
